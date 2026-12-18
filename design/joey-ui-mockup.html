@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon/Joey-icon.svg">
+<title>Joey – UI review &amp; redesign mockup</title>
+<style>
+/* ------------------------------------------------------------------ page */
+:root{
+  --page-bg:#e8e6e2; --page-text:#24221f; --page-muted:#6a665f; --page-card:#fff; --page-border:#d9d5ce;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+.win ::-webkit-scrollbar{width:10px;height:10px}.win ::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:10px;border:3px solid var(--surface)}.win ::-webkit-scrollbar-track{background:transparent}
+html,body{margin:0}
+body{background:var(--page-bg);color:var(--page-text);font:15px/1.55 "Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif}
+.page{max-width:1240px;margin:0 auto;padding:40px 30px 80px}
+.page h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.page h2{font-size:22px;margin:56px 0 6px;letter-spacing:-.01em}
+.page h3{font-size:16px;margin:26px 0 8px}
+.page p.lead{color:var(--page-muted);margin:0 0 22px;max-width:820px}
+.page code{font:13px "Cascadia Mono",Consolas,monospace;background:#f1efeb;border:1px solid #e2ded7;border-radius:4px;padding:0 4px}
+.controls{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin:0 0 14px;font-size:13px;color:var(--page-muted)}
+.controls .seg{display:inline-flex;background:#d9d6d0;border-radius:8px;padding:3px;gap:2px}
+.controls .seg button{border:0;background:transparent;font:inherit;color:#3d3a35;padding:4px 12px;border-radius:6px;cursor:pointer}
+.controls .seg button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12);color:#1b1a18;font-weight:600}
+.hint{font-size:13px;color:var(--page-muted);margin:10px 0 0}
+.scroller{overflow-x:auto;padding-bottom:6px}
+
+/* findings */
+.shotwrap{position:relative;border:1px solid var(--page-border);border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.08);background:#fff}
+.shotwrap img{display:block;width:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#c42f2f;color:#fff;font:700 13px/26px "Segoe UI",sans-serif;text-align:center;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.3)}
+.findings{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin-top:22px}
+.finding{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start}
+.finding .pin{position:static;transform:none;box-shadow:none}
+.finding b{display:block}
+.finding span{color:var(--page-muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+.card{background:var(--page-card);border:1px solid var(--page-border);border-radius:12px;padding:18px 20px}
+.card h3{margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:6px 0;font-size:14px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:20px;padding:1px 8px;vertical-align:1px}
+.tag.quick{background:#dff1e4;color:#1f6b37}.tag.mid{background:#fdf0d5;color:#8a5a0a}.tag.big{background:#e6e8fb;color:#3540a0}
+table.map{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--page-border);border-radius:12px;overflow:hidden;font-size:14px;margin-top:14px}
+table.map th,table.map td{text-align:left;padding:9px 14px;border-bottom:1px solid #eeebe6;vertical-align:top}
+table.map th{background:#f6f4f1;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--page-muted)}
+table.map tr:last-child td{border-bottom:0}
+.impl{background:#fff;border:1px solid var(--page-border);border-radius:12px;padding:6px 22px 16px}
+.impl li{margin:8px 0;font-size:14px}
+.note{background:#fff8e8;border:1px solid #f0dfb5;border-radius:10px;padding:12px 16px;font-size:14px;margin-top:16px}
+
+/* ------------------------------------------------------------------ app window (the mockup) */
+.win{
+  --bg:#f3f2ef; --surface:#fff; --surface-2:#f9f8f6; --hover:#f2f0ec; --border:#e5e2dc; --border-strong:#d2cec6;
+  --text:#1f1d1a; --text-2:#5b5751; --text-3:#8d8880;
+  --accent:#c94f1b; --accent-hover:#b2430f; --accent-soft:#fcece3; --accent-text:#ad410e; --on-accent:#fff;
+  --ok:#2c8549; --ok-soft:#e5f3ea; --warn:#a86d0d; --warn-soft:#fcf1d9; --err:#c03535; --err-soft:#fbe8e8;
+  --tok-bg:#e9ecfb; --tok-text:#3442a8; --focus:rgba(201,79,27,.35);
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.06);
+  --pop-shadow:0 10px 34px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.08);
+  --list-font:13px;
+  width:1180px;height:760px;margin:0 auto;border-radius:10px;overflow:hidden;position:relative;
+  background:var(--bg);color:var(--text);font:13px/1.4 "Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;
+  box-shadow:0 0 0 1px rgba(0,0,0,.12),0 24px 60px rgba(0,0,0,.22);display:flex;flex-direction:column;
+}
+.win[data-theme=dark]{
+  --bg:#161618; --surface:#202023; --surface-2:#1b1b1e; --hover:#2a2a2e; --border:#2f2f34; --border-strong:#3d3d43;
+  --text:#ececef; --text-2:#a7a7ae; --text-3:#74747c;
+  --accent:#ec7440; --accent-hover:#f2865a; --accent-soft:#3a2417; --accent-text:#f29a72; --on-accent:#1b120d;
+  --ok:#5cc07c; --ok-soft:#1b3123; --warn:#e2a83c; --warn-soft:#3a2d14; --err:#f07272; --err-soft:#3d1d1d;
+  --tok-bg:#272c4d; --tok-text:#aeb8ff; --focus:rgba(236,116,64,.4);
+  --shadow:0 1px 2px rgba(0,0,0,.3);
+  --pop-shadow:0 10px 34px rgba(0,0,0,.55);
+}
+.win button{font:inherit;color:inherit}
+.win input,.win select{font:inherit;color:var(--text)}
+.mono{font-family:"Cascadia Mono","JetBrains Mono",Consolas,monospace}
+.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico.sm{width:14px;height:14px}
+
+/* OS title bar */
+.titlebar{height:32px;flex:none;display:flex;align-items:center;justify-content:space-between;padding-left:12px;background:var(--surface);color:var(--text-2);font-size:12px;border-bottom:1px solid var(--border)}
+.titlebar .wc{display:flex}
+.titlebar .wc span{width:46px;height:32px;display:grid;place-items:center;color:var(--text-2)}
+
+/* app header */
+.apphead{height:52px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--surface);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:9px;margin-right:14px;font-weight:700;font-size:15px;letter-spacing:-.01em}
+.logo{width:30px;height:30px;display:block}
+.seg.sizes button{padding:0 9px}
+.spacer{flex:1}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:7px;border:1px solid var(--border-strong);background:var(--surface);cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s}
+.btn:hover{background:var(--hover)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.ghost:hover{background:var(--hover)}
+.btn.icon{width:32px;padding:0;justify-content:center}
+.btn.sm{height:28px;padding:0 9px;font-size:12.5px}
+.btn.sm.icon{width:28px;padding:0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.win input:focus-visible,.win select:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.vsep{width:1px;height:20px;background:var(--border);margin:0 4px}
+
+/* main layout */
+.main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 372px;gap:12px;padding:12px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);min-height:0;display:flex;flex-direction:column;overflow:hidden}
+
+/* list panel */
+.listbar{height:48px;flex:none;display:flex;align-items:center;gap:10px;padding:0 10px 0 14px;border-bottom:1px solid var(--border)}
+.listbar .count{font-weight:600}
+.listbar .sub{color:var(--text-3);font-size:12px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:2px;gap:2px}
+.seg button{border:0;background:transparent;height:24px;padding:0 10px;border-radius:6px;cursor:pointer;color:var(--text-2);display:inline-flex;align-items:center;gap:6px;font-size:12.5px}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:600}
+.seg .n{font-size:11px;color:var(--text-3);font-weight:600}
+.seg button.issues .n{color:var(--err)}
+.tablewrap{flex:1;overflow:auto;min-height:0;font-size:var(--list-font)}
+table.files{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+table.files th{position:sticky;top:0;z-index:1;background:var(--surface-2);height:34px;text-align:left;font-size:11.5px;font-weight:600;color:var(--text-2);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--border);padding:0 8px;white-space:nowrap}
+table.files th.sortable{cursor:pointer}
+table.files th.sortable:hover{color:var(--text)}
+table.files th .arrow{color:var(--accent);margin-left:3px}
+table.files td{height:calc(var(--list-font) + 21px);padding:0 8px;border-bottom:1px solid var(--border);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.files tr.row{cursor:default}
+table.files tr.row:hover td{background:var(--hover)}
+table.files tr.off td{color:var(--text-3)}
+table.files tr.off td.new{color:var(--text-3);font-style:italic}
+td.cbx,th.cbx{width:38px;text-align:center !important;padding:0 !important}
+td.st,th.st{width:30px;padding:0 !important;text-align:center !important}
+td.arr,th.arr{width:24px;padding:0 !important;color:var(--text-3);text-align:center !important}
+td.size,th.size{width:78px;text-align:right !important}
+td.date,th.date{width:136px;color:var(--text-2)}
+td.old{color:var(--text-2)}
+td.old .fi{display:inline-flex;vertical-align:-3px;margin-right:7px;color:var(--text-3)}
+td.new{font-weight:600}
+tr.err td.new{color:var(--err)}
+tr.warn td.new{color:var(--text)}
+tr.same td.new{font-weight:400;color:var(--text-3)}
+.badge{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:10px;margin-left:6px;vertical-align:1px;background:var(--bg);color:var(--text-3);font-style:normal}
+.badge.err{background:var(--err-soft);color:var(--err)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.sdot{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%}
+.sdot.ok{color:var(--ok);background:var(--ok-soft)}
+.sdot.warn{color:var(--warn);background:var(--warn-soft)}
+.sdot.err{color:var(--err);background:var(--err-soft)}
+.sdot.same{color:var(--text-3);background:var(--bg)}
+.sdot .ico{width:12px;height:12px;stroke-width:2.4}
+input[type=checkbox].ck{appearance:none;width:16px;height:16px;border:1.5px solid var(--border-strong);border-radius:4px;background:var(--surface);display:inline-grid;place-items:center;cursor:pointer;margin:0;vertical-align:middle}
+input[type=checkbox].ck:checked,input[type=checkbox].ck:indeterminate{background:var(--accent);border-color:var(--accent)}
+input[type=checkbox].ck:checked::after{content:"";width:8px;height:4px;border:2px solid var(--on-accent);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+input[type=checkbox].ck:indeterminate::after{content:"";width:8px;height:2px;background:var(--on-accent);border-radius:1px}
+.datesel{border:0;background:transparent;font-size:11.5px !important;font-weight:600;color:var(--text-2) !important;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;padding:0;margin-left:-2px}
+.datesel option{text-transform:none;color:#222}
+.muted{color:var(--text-3)}
+
+/* empty state */
+.empty{flex:1;display:grid;place-items:center;padding:24px}
+.drop{width:100%;height:100%;border:2px dashed var(--border-strong);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:var(--surface-2)}
+.drop .big{width:56px;height:56px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:4px}
+.drop .big .ico{width:26px;height:26px}
+.drop h3{margin:0;font-size:17px}
+.drop p{margin:0;color:var(--text-2);max-width:380px}
+.drop .row{display:flex;gap:8px;margin-top:8px}
+
+/* rules sidebar */
+.side-h{height:48px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px 0 16px;border-bottom:1px solid var(--border)}
+.side-h .t{font-weight:700;font-size:14px}
+.side-b{flex:1;overflow:auto;min-height:0;padding:10px;display:flex;flex-direction:column;gap:8px}
+.sec{border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.sec.dim .sec-t{color:var(--text-2)}
+.sec-h{display:flex;align-items:center;gap:10px;padding:9px 10px 9px 10px;cursor:pointer;user-select:none;border-radius:9px}
+.sec-h:hover{background:var(--hover)}
+.sec-i{width:26px;height:26px;border-radius:7px;background:var(--bg);color:var(--text-2);display:grid;place-items:center;font:700 11.5px "Cascadia Mono",Consolas,monospace;flex:none}
+.sec.on .sec-i{background:var(--accent-soft);color:var(--accent-text)}
+.sec-t{font-weight:600;flex:none}
+.sec-sum{flex:1;min-width:0;text-align:right;color:var(--text-3);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{transition:transform .15s;color:var(--text-3)}
+.sec.open .chev{transform:rotate(180deg)}
+.sec-b{display:none;padding:2px 12px 12px;border-top:1px solid transparent}
+.sec.open .sec-b{display:block}
+.sec.open .sec-sum{visibility:hidden}
+.lbl{display:block;font-size:11.5px;font-weight:600;color:var(--text-2);margin:10px 0 5px}
+.field{height:32px;border:1px solid var(--border-strong);border-radius:7px;background:var(--surface);padding:0 9px;width:100%}
+.field:focus{outline:2px solid var(--focus);outline-offset:0;border-color:var(--accent)}
+select.field{padding-right:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.helper{font-size:12px;color:var(--text-3);margin-top:8px}
+
+/* switch */
+.sw{position:relative;width:30px;height:18px;flex:none}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw span{position:absolute;inset:0;border-radius:10px;background:var(--border-strong);transition:.15s;cursor:pointer}
+.sw span::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sw input:checked+span{background:var(--accent)}
+.sw input:checked+span::after{left:14px}
+
+/* pattern field with token highlighting */
+.maskwrap{position:relative;height:38px;border:1px solid var(--border-strong);border-radius:7px;background:var(--surface);overflow:hidden}
+.maskwrap:focus-within{outline:2px solid var(--focus);border-color:var(--accent)}
+.maskwrap.bad{border-color:var(--err)}
+.win .maskhl,.win .maskin{position:absolute;inset:0;padding:0 10px;font:13.5px/36px "Cascadia Mono","JetBrains Mono",Consolas,monospace;white-space:pre;letter-spacing:0}
+.maskhl{pointer-events:none;color:var(--text)}
+.maskhl .tk{background:var(--tok-bg);color:var(--tok-text);border-radius:3px;box-shadow:0 0 0 1.5px var(--tok-bg)}
+.maskhl .tk.badtk{background:var(--err-soft);color:var(--err);box-shadow:0 0 0 1.5px var(--err-soft)}
+.win .maskin{border:0;background:transparent;color:transparent;caret-color:var(--text);outline:none;width:100%}
+.maskin::selection{background:rgba(120,140,255,.35);color:transparent}
+.valid{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;margin-top:8px;line-height:1.35}
+.valid .ico{margin-top:1px}
+.valid.ok{color:var(--ok)}.valid.warn{color:var(--warn)}.valid.err{color:var(--err)}
+.valid .fix{margin-left:auto;flex:none}
+.example{margin-top:8px;padding:7px 10px;border-radius:7px;background:var(--surface-2);border:1px solid var(--border);font-size:12px;color:var(--text-2);display:flex;gap:8px;align-items:center;min-width:0}
+.example b{color:var(--text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.inserthead{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px}
+.inserthead .lbl{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--border);background:var(--surface-2);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:12.5px;max-width:100%}
+.chip:hover{border-color:var(--tok-text);background:var(--tok-bg)}
+.chip .v{font:11px "Cascadia Mono",Consolas,monospace;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.chip.add{border-style:dashed;color:var(--text-2);background:transparent}
+.subseg{margin:2px 0 8px}
+
+/* replace rules */
+.rule{display:grid;grid-template-columns:1fr 16px 1fr 28px;gap:6px;align-items:center;margin-top:8px}
+.rule .ico{color:var(--text-3)}
+.rule .scope{grid-column:1 / 4}
+.rule .field{height:30px}
+.rules-sep{height:1px;background:var(--border);margin:10px 0 0}
+
+/* case tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.tile{border:1px solid var(--border);border-radius:7px;padding:6px 9px;cursor:pointer;background:var(--surface);text-align:left;min-width:0}
+.tile:hover{background:var(--hover)}
+.tile.on{border-color:var(--accent);background:var(--accent-soft)}
+.tile .a{font-weight:600;font-size:12.5px;display:block}
+.tile .b{font:11px "Cascadia Mono",Consolas,monospace;color:var(--text-3);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+.checks label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+
+/* footer */
+.side-f{flex:none;border-top:1px solid var(--border);padding:12px;background:var(--surface-2)}
+.sumline{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:20px;background:var(--bg);color:var(--text-2);font-weight:600}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.warn{background:var(--warn-soft);color:var(--warn);cursor:pointer}.pill.err{background:var(--err-soft);color:var(--err);cursor:pointer}
+.pill .ico{width:12px;height:12px;stroke-width:2.4}
+.renamebtn{width:100%;height:42px;justify-content:center;font-size:14px;position:relative;overflow:hidden;border-radius:8px}
+.renamebtn .prog{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.22);width:0;transition:width .08s linear}
+.renamebtn span{position:relative}
+.footnote{font-size:11.5px;color:var(--text-3);margin-top:8px;text-align:center}
+.footnote a{color:var(--text-2);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+
+/* popovers, tooltip, toast */
+.pop{position:absolute;z-index:20;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--pop-shadow);padding:6px;min-width:220px;display:none}
+.pop.show{display:block}
+.pop .mi{display:flex;align-items:center;gap:9px;width:100%;border:0;background:transparent;text-align:left;padding:7px 10px;border-radius:6px;cursor:pointer}
+.pop .mi:hover{background:var(--hover)}
+.pop .mi .k{margin-left:auto;color:var(--text-3);font-size:11.5px}
+.pop .mi.cur{font-weight:600}
+.pop .sep{height:1px;background:var(--border);margin:5px 2px}
+.pop .ph{font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;padding:6px 10px 4px}
+.pop .prow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 10px}
+.pop .prow .d{font-size:11.5px;color:var(--text-3)}
+.pop.wide{width:300px}
+.pop ol{margin:4px 10px 8px 28px;padding:0}
+.pop ol li{margin:4px 0}
+#tip{position:fixed;z-index:100;pointer-events:none;background:#24221f;color:#fff;font:12px/1.35 "Segoe UI",sans-serif;padding:6px 9px;border-radius:6px;max-width:280px;opacity:0;transition:opacity .1s;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#tip.show{opacity:1}
+#tip code{font:11.5px Consolas,monospace;background:rgba(255,255,255,.14);border:0;padding:0 3px;border-radius:3px;color:#fff}
+.toast{position:absolute;left:24px;bottom:24px;z-index:30;display:flex;align-items:center;gap:12px;background:#24221f;color:#fff;padding:10px 12px 10px 14px;border-radius:10px;box-shadow:var(--pop-shadow);transform:translateY(20px);opacity:0;pointer-events:none;transition:.2s}
+.toast.show{transform:none;opacity:1;pointer-events:auto}
+.toast .okc{color:#7ad69a}
+.toast button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:600}
+.toast button:hover{background:rgba(255,255,255,.22)}
+@media (max-width:1000px){.findings,.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Joey: UI review and redesign</h1>
+<p class="lead">A review of the current egui interface (<code>app/src/main.rs</code>) with concrete suggestions, followed by an interactive mockup of the redesign.
+The mockup runs a JavaScript port of Joey's mask engine, so the preview, validation, counter, find &amp; replace and letter case behave like the real app.</p>
+
+<h2>1 · The redesign (interactive mockup)</h2>
+<p class="lead">You can type in the pattern, click the insert chips, switch sections, sort columns, toggle files, open the gear, preset and help menus, and press <b>Rename</b>. Nothing touches your disk.</p>
+<div class="controls">
+  <span>Demo state</span>
+  <span class="seg" id="stateSeg">
+    <button data-state="files" class="on">Files loaded</button>
+    <button data-state="issues">With conflicts</button>
+    <button data-state="empty">Empty list</button>
+  </span>
+  <span>Theme</span>
+  <span class="seg" id="themeSeg">
+    <button data-theme="light" class="on">Light</button>
+    <button data-theme="dark">Dark</button>
+  </span>
+</div>
+
+<div class="scroller">
+<div class="win" id="win" data-theme="light">
+  <div class="titlebar"><span>Joey</span><span class="wc"><span>&#8212;</span><span>&#9633;</span><span>&#10005;</span></span></div>
+
+  <header class="apphead">
+    <div class="brand"><img class="logo" src="icon/Joey-icon.svg" alt="">Joey</div>
+    <button class="btn" id="hAddFiles" data-tip="Choose files to add to the list (or just drop them onto the window)"><svg class="ico"><use href="#i-plus"/></svg>Add files</button>
+    <button class="btn" id="hAddFolder" data-tip="Adds every file of a folder"><svg class="ico"><use href="#i-folder"/></svg>Add folder</button>
+    <div class="spacer"></div>
+    <button class="btn ghost icon" data-pop="popHistory" data-tip="Rename history (the log)"><svg class="ico"><use href="#i-history"/></svg></button>
+    <button class="btn ghost icon" data-pop="popHelp" data-tip="Help, placeholder reference and About (F1)"><svg class="ico"><use href="#i-help"/></svg></button>
+    <button class="btn ghost icon" data-pop="popSettings" data-tip="Settings"><svg class="ico"><use href="#i-sliders"/></svg></button>
+  </header>
+
+  <div class="main">
+    <!-- ============ file list ============ -->
+    <section class="panel" id="listPanel">
+      <div class="listbar" id="listbar">
+        <div><div class="count" id="countLbl">14 files</div><div class="sub" id="folderLbl">in D:\Photos\Italy 2026</div></div>
+        <div class="spacer"></div>
+        <span class="seg" id="filterSeg">
+          <button data-f="all" class="on">All <span class="n" id="nAll">0</span></button>
+          <button data-f="changing">Will change <span class="n" id="nChg">0</span></button>
+          <button data-f="issues" class="issues">Issues <span class="n" id="nIss">0</span></button>
+        </span>
+        <div class="vsep"></div>
+        <button class="btn ghost sm icon" id="bUp" data-tip="Move checked files up by one (changes counter order)"><svg class="ico"><use href="#i-up"/></svg></button>
+        <button class="btn ghost sm icon" id="bDown" data-tip="Move checked files down by one"><svg class="ico"><use href="#i-down"/></svg></button>
+        <button class="btn ghost sm icon" id="bCopy" data-tip="Copy the list of old → new names to the clipboard"><svg class="ico"><use href="#i-copy"/></svg></button>
+        <button class="btn ghost sm icon" id="bClear" data-tip="Remove all files from the list (files on disk are not touched)"><svg class="ico"><use href="#i-trash"/></svg></button>
+      </div>
+      <div class="tablewrap" id="tablewrap">
+        <table class="files">
+          <thead><tr>
+            <th class="cbx"><input type="checkbox" class="ck" id="ckAll" data-tip="Check all / none. Right-click for “Invert selection”"></th>
+            <th class="st"></th>
+            <th class="sortable" data-sort="old">Original name<span class="arrow" id="ar-old"></span></th>
+            <th class="arr"></th>
+            <th class="sortable" data-sort="new">New name<span class="arrow" id="ar-new"></span></th>
+            <th class="size sortable" data-sort="size">Size<span class="arrow" id="ar-size"></span></th>
+            <th class="date"><select class="datesel" id="dateSel" data-tip="Choose which date this column shows">
+              <option value="taken">Photo taken</option><option value="modified">Modified</option><option value="created">Created</option></select></th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="emptyState" hidden>
+        <div class="drop">
+          <div class="big"><svg class="ico"><use href="#i-upload"/></svg></div>
+          <h3>Drop files or folders here</h3>
+          <p>Joey reads names, dates, Exif capture dates and picture sizes, then shows every new name before anything is changed.</p>
+          <div class="row">
+            <button class="btn primary" id="eAddFiles"><svg class="ico"><use href="#i-plus"/></svg>Add files</button>
+            <button class="btn" id="eAddFolder"><svg class="ico"><use href="#i-folder"/></svg>Add folder</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ rules sidebar ============ -->
+    <aside class="panel">
+      <div class="side-h">
+        <span class="t">Rename rules</span>
+        <div class="spacer"></div>
+        <button class="btn sm" data-pop="popPresets" data-tip="Load, save or reset a preset (all rules together)"><svg class="ico sm"><use href="#i-bookmark"/></svg><span id="presetName">Vacation photos</span><svg class="ico sm"><use href="#i-chev"/></svg></button>
+      </div>
+
+      <div class="side-b" id="sideBody">
+        <!-- Pattern -->
+        <div class="sec open on" id="sec-pattern">
+          <div class="sec-h" data-sec="pattern"><span class="sec-i">[ ]</span><span class="sec-t">Name pattern</span><span class="sec-sum mono" id="sum-pattern"></span><svg class="ico chev"><use href="#i-chev"/></svg></div>
+          <div class="sec-b">
+            <div class="maskwrap" id="maskwrap"><div class="maskhl" id="maskhl"></div><input class="maskin" id="maskIn" spellcheck="false" autocomplete="off"></div>
+            <div class="valid" id="valid"></div>
+            <div class="example" id="example"></div>
+            <div class="inserthead"><span class="lbl">Insert at cursor</span></div>
+            <span class="seg subseg" id="catSeg">
+              <button data-cat="file" class="on">File</button>
+              <button data-cat="date">Date</button>
+              <button data-cat="number">Number</button>
+              <button data-cat="snip">Snippets</button>
+            </span>
+            <div id="dateSrcWrap" hidden><span class="seg subseg" id="srcSeg">
+              <button data-src="" class="on">Modified</button>
+              <button data-src="CREATED-">Created</button>
+              <button data-src="TAKEN-">Photo taken</button>
+            </span></div>
+            <div class="chips" id="chips"></div>
+          </div>
+        </div>
+
+        <!-- Random text (only when used) -->
+        <div class="sec on" id="sec-random" hidden>
+          <div class="sec-h" data-sec="random"><span class="sec-i">?!</span><span class="sec-t">Random text</span><span class="sec-sum" id="sum-random"></span><svg class="ico chev"><use href="#i-chev"/></svg></div>
+          <div class="sec-b">
+            <div class="helper" style="margin-top:4px">Shown because the pattern uses <span class="mono">[RANDOM]</span>. Build it from:</div>
+            <div class="checks">
+              <label><input type="checkbox" class="ck" id="rU" checked> A–Z</label>
+              <label><input type="checkbox" class="ck" id="rL" checked> a–z</label>
+              <label><input type="checkbox" class="ck" id="rD" checked> 0–9</label>
+              <label><input type="checkbox" class="ck" id="rX"> Extra</label>
+              <input class="field mono" id="rXc" value="-_" style="width:70px;height:26px" disabled>
+            </div>
+            <button class="btn sm" id="rShuffle" style="margin-top:10px"><svg class="ico sm"><use href="#i-shuffle"/></svg>New random texts</button>
+          </div>
+        </div>
+
+        <!-- Counter -->
+        <div class="sec" id="sec-counter">
+          <div class="sec-h" data-sec="counter"><span class="sec-i">#</span><span class="sec-t">Counter</span><span class="sec-sum mono" id="sum-counter"></span><svg class="ico chev"><use href="#i-chev"/></svg></div>
+          <div class="sec-b">
+            <div class="grid2">
+              <div><label class="lbl" for="cStart">Start at</label><input class="field" type="number" id="cStart" value="1"></div>
+              <div><label class="lbl" for="cStep">Step</label><input class="field" type="number" id="cStep" value="1"></div>
+              <div><label class="lbl" for="cDigits">Digits</label><input class="field" type="number" id="cDigits" value="3" min="1" max="12"></div>
+              <div><label class="lbl" for="cLead">Pad with</label><select class="field" id="cLead"><option value="0">Zeros (007)</option><option value="_">Underscores (__7)</option><option value=" ">Spaces (␣␣7)</option><option value="">Nothing (7)</option></select></div>
+            </div>
+            <div class="helper" id="counterHint"></div>
+          </div>
+        </div>
+
+        <!-- Find & replace -->
+        <div class="sec" id="sec-replace">
+          <div class="sec-h" data-sec="replace"><span class="sec-i">⇄</span><span class="sec-t">Find &amp; replace</span><span class="sec-sum" id="sum-replace"></span>
+            <label class="sw" data-tip="Turn all find &amp; replace rules on or off"><input type="checkbox" id="repOn"><span></span></label><svg class="ico chev"><use href="#i-chev"/></svg></div>
+          <div class="sec-b">
+            <div id="rules"></div>
+            <button class="btn sm ghost" id="addRule" style="margin-top:8px"><svg class="ico sm"><use href="#i-plus"/></svg>Add rule</button>
+            <div class="helper">Case-sensitive. “Before pattern” changes what <span class="mono">[NAME]</span> gives; “After pattern” changes the finished name.</div>
+          </div>
+        </div>
+
+        <!-- Letter case -->
+        <div class="sec" id="sec-case">
+          <div class="sec-h" data-sec="case"><span class="sec-i">Aa</span><span class="sec-t">Letter case</span><span class="sec-sum" id="sum-case"></span><svg class="ico chev"><use href="#i-chev"/></svg></div>
+          <div class="sec-b"><div class="tiles" id="tiles"></div></div>
+        </div>
+      </div>
+
+      <div class="side-f">
+        <div class="sumline" id="sumline"></div>
+        <button class="btn primary renamebtn" id="renameBtn"><div class="prog" id="prog"></div><span id="renameLbl">Rename</span></button>
+        <div class="footnote" id="footnote">Every rename is logged · <a id="fnUndo" data-pop="popHistory">History</a></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- popovers -->
+  <div class="pop" id="popPresets">
+    <div class="ph">Presets</div>
+    <button class="mi" data-preset="default">Default <span class="k mono">[NAME].[EXT]</span></button>
+    <button class="mi cur" data-preset="vacation">Vacation photos</button>
+    <button class="mi" data-preset="scans">Scans, numbered</button>
+    <button class="mi" data-preset="random">Anonymous upload</button>
+    <div class="sep"></div>
+    <button class="mi"><svg class="ico sm"><use href="#i-bookmark"/></svg>Save current rules as…</button>
+    <button class="mi"><svg class="ico sm"><use href="#i-trash"/></svg>Manage presets…</button>
+  </div>
+  <div class="pop wide" id="popSettings">
+    <div class="ph">Settings</div>
+    <div class="prow"><span>Appearance</span><span class="seg" id="themeSeg2"><button data-theme="light" class="on">Light</button><button data-theme="dark">Dark</button></span></div>
+    <div class="prow"><span>List text size</span><span class="seg sizes" id="fontSeg"><button data-size="12" style="font-size:11px">A</button><button data-size="14" class="on" style="font-size:13px">A</button><button data-size="16" style="font-size:15px">A</button><button data-size="18" style="font-size:17px">A</button></span></div>
+    <div class="prow"><span>Show tooltips</span><label class="sw"><input type="checkbox" checked><span></span></label></div>
+    <div class="prow"><span>Keep window on top</span><label class="sw"><input type="checkbox"><span></span></label></div>
+    <div class="sep"></div>
+    <button class="mi"><svg class="ico sm"><use href="#i-folder"/></svg>Open data folder</button>
+    <button class="mi"><svg class="ico sm"><use href="#i-history"/></svg>Open rename log</button>
+    <button class="mi" style="color:var(--err)"><svg class="ico sm"><use href="#i-trash"/></svg>Clear rename log…</button>
+  </div>
+  <div class="pop wide" id="popHelp">
+    <div class="ph">How it works</div>
+    <ol><li>Drop files or folders into the list.</li><li>Build the name pattern on the right; the list previews every new name.</li><li>Fix anything marked red, then press <b>Rename</b>.</li></ol>
+    <div class="sep"></div>
+    <button class="mi">Placeholder reference <span class="k">F1</span></button>
+    <button class="mi">Keyboard shortcuts</button>
+    <div class="sep"></div>
+    <button class="mi">About Joey <span class="k">v0.1.0</span></button>
+  </div>
+  <div class="pop wide" id="popHistory">
+    <div class="ph">Rename history</div>
+    <div id="histList"></div>
+    <div class="sep"></div>
+    <button class="mi"><svg class="ico sm"><use href="#i-history"/></svg>Open full log</button>
+  </div>
+
+  <div class="toast" id="toast"><svg class="ico okc"><use href="#i-check"/></svg><span id="toastMsg"></span><button id="toastUndo">Undo</button><button id="toastClose" aria-label="Close">✕</button></div>
+</div>
+</div>
+<p class="hint">The demo files are fictional. The mockup window is 1180 × 760, about the app's current default size (1100 × 720), plus the title bar.</p>
+
+<!-- ================================================================== findings -->
+<h2>2 · What's confusing today</h2>
+<p class="lead">This is the current screen (<code>app/shots/now.png</code>). The numbers point to the main problems.</p>
+<div class="shotwrap">
+  <img src="../app/shots/now.png" alt="Current Joey UI">
+  <div class="pin" style="left:75.5%;top:2%">1</div>
+  <div class="pin" style="left:37.5%;top:73.6%">2</div>
+  <div class="pin" style="left:51.5%;top:88.7%">3</div>
+  <div class="pin" style="left:52%;top:92%">4</div>
+  <div class="pin" style="left:8.6%;top:81.8%">5</div>
+  <div class="pin" style="left:87.4%;top:79.8%">6</div>
+  <div class="pin" style="left:19.6%;top:98.3%">7</div>
+  <div class="pin" style="left:50%;top:33%">8</div>
+</div>
+<div class="findings">
+  <div class="finding"><div class="pin">1</div><div><b>Ten toolbar buttons with equal weight</b><span>“Add files” (the main action) looks the same as “Invert selection”. Select all, none and invert are three buttons for one idea. ▲ ▼ and “Copy” have no labels that say what they act on.</span></div></div>
+  <div class="finding"><div class="pin">2</div><div><b>The tabs are toggle chips, and each one has its own layout</b><span>Mask uses wrapped chip rows, Counter a label grid, Search a 5-column grid with “Active 1/2/3”, Letter case two columns of radios, and Options loose rows (main.rs 628–858). Nothing lines up between tabs, and the panel jumps in height.</span></div></div>
+  <div class="finding"><div class="pin">3</div><div><b>The placeholder wall</b><span>18 identical buttons in German (<code>[ZAHL]</code>, <code>[ZUFALLSKETTE8]</code>, <code>[AUFNAHMEDATUM]</code>) in an English UI, with no grouping and no preview of what each gives. Many tokens, like the created and Exif time parts, exist only in Help.</span></div></div>
+  <div class="finding"><div class="pin">4</div><div><b>Ten empty “1 … 10 …” keys</b><span>Ten undefined buttons take up permanent space, and you define one by right-clicking it, which nothing on screen tells you.</span></div></div>
+  <div class="finding"><div class="pin">5</div><div><b>“Mask is OK” but no feedback where it matters</b><span>Duplicates, clashes and forbidden characters appear only after you press Rename, as a modal dialog. The table never marks the bad rows.</span></div></div>
+  <div class="finding"><div class="pin">6</div><div><b>Exit, Help and Info as big as Rename</b><span>Exit repeats the window's close button, and Help and Info are rarely used. The one action that changes files has no count (“Rename 12 files”) and no disabled state.</span></div></div>
+  <div class="finding"><div class="pin">7</div><div><b>A status bar that mixes everything</b><span>Instructions, results and errors share one line. The progress bar is always visible, and at 0 % it draws as a blue dot.</span></div></div>
+  <div class="finding"><div class="pin">8</div><div><b>Hidden dependencies between settings</b><span>The counter only matters if the mask has <code>[ZAHL]</code>. Random-text options sit in the “Letter case” tab. Whether a replacement runs before or after the mask is a checkbox label. Nothing shows the pipeline: replace → mask → replace → case.</span></div></div>
+</div>
+
+<!-- ================================================================== suggestions -->
+<h2>3 · Suggestions</h2>
+<p class="lead">Ordered by impact. Tags show effort: <span class="tag quick">quick win</span> a few lines, <span class="tag mid">medium</span> a new helper or layout, <span class="tag big">larger</span> a new feature or behaviour change.</p>
+<div class="cards">
+  <div class="card"><h3>Structure: one rules panel instead of five tabs</h3><ul>
+    <li><span class="tag mid">medium</span> Replace the bottom tab strip with a right-hand <b>Rename rules</b> panel of collapsible sections: Pattern, Counter, Find &amp; replace, Letter case. All rules are visible at once, and the list gets the full height.</li>
+    <li><span class="tag mid">medium</span> Build every section with <b>one helper</b> (same header, icon, summary, padding). This fixes “every tab looks different” at the root.</li>
+    <li><span class="tag quick">quick win</span> Show a <b>one-line summary</b> on collapsed sections (“001, 002, 003…”, “Off”, “Keep as is”) so nothing is hidden behind a click.</li>
+    <li><span class="tag quick">quick win</span> Move <b>Options</b> out of the rename flow into a settings popover (gear icon). Move Help and Info into a “?” menu. Drop the Exit button.</li>
+  </ul></div>
+  <div class="card"><h3>Less clutter</h3><ul>
+    <li><span class="tag mid">medium</span> Replace the placeholder wall with a <b>grouped insert picker</b> (File · Date · Number · Snippets). Each chip shows a friendly label and a <b>live value from the first file</b>. The date group has one source switch (Modified / Created / Photo taken) instead of 27 separate tokens.</li>
+    <li><span class="tag quick">quick win</span> Turn the 10 user keys into a <b>Snippets</b> group: only defined snippets show, plus one “＋ New snippet” chip.</li>
+    <li><span class="tag quick">quick win</span> Merge Default, Save, Load and Delete into one <b>Presets</b> menu.</li>
+    <li><span class="tag quick">quick win</span> Replace Select all/none/invert with a <b>tri-state header checkbox</b> (invert on right-click). Make ▲ ▼, Copy and Clear icon buttons with tooltips.</li>
+    <li><span class="tag quick">quick win</span> Show <b>one date column</b> with a chooser (Taken / Modified / Created) instead of three. Hide the folder column when all files share a folder, and show the folder once in the list header.</li>
+  </ul></div>
+  <div class="card"><h3>Feedback and safety</h3><ul>
+    <li><span class="tag mid">medium</span> <b>Validate live, per row</b>: a status icon on each row (✓ will change, = unchanged, ⚠ missing data, ✕ conflict), with the reason in a tooltip. Add an <b>Issues filter</b>. <code>validate()</code> already has the rules; run them in <code>recompute()</code> and store a result per entry.</li>
+    <li><span class="tag quick">quick win</span> Label the main button with the count (“Rename 12 files”) and disable it while there are conflicts (“Fix 4 conflicts first”).</li>
+    <li><span class="tag quick">quick win</span> Show the missing <code>.[EXT]</code> warning inline, under the pattern, with a one-click “Add .[EXT]” fix, instead of a modal after clicking Rename.</li>
+    <li><span class="tag quick">quick win</span> Show progress inside the Rename button while it runs, and the result as a toast. Remove the permanent status bar and progress bar.</li>
+    <li><span class="tag big">larger</span> <b>Undo the last batch.</b> The log already records old → new for every file, so “Undo” in the toast and in History is feasible. It would also make the one-time backup warning less scary.</li>
+    <li><span class="tag big">larger</span> Warn when a token has no data for a file (e.g. no Exif date on a video). Today the part is silently left empty (<code>mask.rs</code> 366–375).</li>
+  </ul></div>
+  <div class="card"><h3>Visual design</h3><ul>
+    <li><span class="tag mid">medium</span> Define a small <b>theme</b> (colours, radii, spacing, one accent) and set it once at start-up. Today <code>set_visuals(light)</code> runs every frame (main.rs 1085) and colours are hard-coded inline.</li>
+    <li><span class="tag quick">quick win</span> Three button levels: <b>primary</b> (orange, only Rename and empty-state Add), <b>secondary</b> (outlined), and <b>ghost icon</b>.</li>
+    <li><span class="tag mid">medium</span> Add an <b>icon font</b> (e.g. the <code>egui-phosphor</code> crate) and a clearer UI font (e.g. Inter) at 13–14 px. The default egui font at small sizes looks thin and dated.</li>
+    <li><span class="tag quick">quick win</span> Taller table rows (~34 px), uppercase column headers, muted original name, bold new name, greyed unchecked rows.</li>
+    <li><span class="tag mid">medium</span> <b>Highlight tokens</b> in the pattern field (TextEdit layouter) so text and placeholders are easy to tell apart. Unknown tokens turn red.</li>
+    <li><span class="tag quick">quick win</span> Dark mode costs little once colours come from the theme.</li>
+  </ul></div>
+</div>
+
+<h3>Where every current control goes</h3>
+<table class="map">
+  <tr><th>Today</th><th>In the redesign</th></tr>
+  <tr><td>Mask tab: field, “Mask is OK”</td><td>Pattern section: highlighted field, inline validation with quick fix, example of the first file</td></tr>
+  <tr><td>Insert: 18 placeholder buttons</td><td>Insert picker with 4 groups; chips show friendly name + live value; the token is in the tooltip</td></tr>
+  <tr><td>Your keys 1…10</td><td>“Snippets” group: defined snippets plus “＋ New snippet”</td></tr>
+  <tr><td>Default / Save… / Load ▾ / Delete ▾</td><td>Presets menu in the rules panel header</td></tr>
+  <tr><td>Counter tab</td><td>Counter section; its summary shows “not in pattern” when <code>[NUM]</code> is unused</td></tr>
+  <tr><td>Search &amp; replace tab (3 fixed rows)</td><td>Find &amp; replace section with an on/off switch; each rule picks “before / after pattern”; ＋ Add rule</td></tr>
+  <tr><td>Letter case tab: case radios</td><td>Letter case section: tiles with a live preview of each option</td></tr>
+  <tr><td>Letter case tab: random text options</td><td>Random text section, shown only when the pattern contains <code>[RANDOM…]</code></td></tr>
+  <tr><td>Options tab</td><td>Settings popover (gear): theme, list text size, tooltips, on top, data folder, log</td></tr>
+  <tr><td>Clear list · Select all/none/invert · ▲ ▼ · Copy</td><td>Header checkbox + icon buttons in the list header</td></tr>
+  <tr><td>Rename · Exit · Help · Info</td><td>“Rename N files” in the rules footer · Exit removed · “?” menu in the header</td></tr>
+  <tr><td>Status bar + progress bar</td><td>Summary pills above Rename, progress inside the button, result toast with Undo</td></tr>
+  <tr><td>Error dialogs after pressing Rename</td><td>Live row status, Issues filter, disabled Rename with the reason</td></tr>
+</table>
+
+<div class="note"><b>Two things to decide:</b>
+(1) <b>Token language.</b> The UI is English, but the visible tokens are German. The parser already accepts English aliases (<code>[EXT]</code>, <code>[NUM]</code>, <code>[DATE]</code>, <code>[TAKEN-RDATE]</code>…), so the mockup inserts those. German tokens keep working, which matters if JOE RENAME users bring their old masks.
+(2) <b>Title case changes the extension.</b> “First Letters Upper” turns <code>.jpg</code> into <code>.Jpg</code> (<code>mask.rs</code> 76; the test expects it). You could apply case to the name only, or offer a “keep extension case” option.</div>
+
+<h2>4 · How to build it in egui</h2>
+<div class="impl"><ul>
+  <li><b>Layout:</b> <code>Panel::top</code> for the app header, <code>SidePanel::right("rules").exact_width(372.0)</code> for the rules, with the footer in its own bottom panel inside it, and <code>CentralPanel</code> for the list. This removes the <code>set_min_height(130)</code> bottom block.</li>
+  <li><b>One section helper:</b> <code>fn section(ui, id, icon, title, summary, enabled: Option&lt;&amp;mut bool&gt;, body)</code> built on <code>CollapsingState</code> inside a <code>Frame</code> with fixed margin and radius. Each old <code>*_tab()</code> becomes its body.</li>
+  <li><b>One field helper</b> for “small label above control”, so Counter, Replace and Random all line up the same way.</li>
+  <li><b>Theme:</b> a <code>Theme</code> struct (accent, surfaces, borders, ok/warn/err) applied once in the <code>CreationContext</code>. Set <code>spacing.item_spacing</code>, <code>button_padding</code>, <code>interact_size.y = 32</code>, <code>widgets.*.corner_radius</code> and <code>selection.bg_fill</code>. Use theme colours instead of the inline <code>Color32::from_rgb</code> calls.</li>
+  <li><b>Token highlighting:</b> <code>TextEdit::singleline(..).layouter(..)</code> builds a <code>LayoutJob</code> that colours every <code>[…]</code> span (red when <code>Mask::parse</code> fails on it).</li>
+  <li><b>Row status:</b> add <code>issue: Option&lt;Issue&gt;</code> to <code>Entry</code> and fill it in <code>recompute()</code> with the checks from <code>validate()</code>. <code>validate()</code> then only counts issues. Paint the status icon in its own narrow column.</li>
+  <li><b>Insert picker:</b> a static table of <code>(group, label, token)</code>. Chip values come from <code>Mask::parse(token).apply(first_checked_facts)</code>, so they are always correct.</li>
+  <li><b>Toasts and progress:</b> a small <code>Area</code> anchored bottom-left with a timer (or a crate such as <code>egui-notify</code>). Draw the button progress by painting a rect over the button's <code>Response::rect</code>.</li>
+  <li><b>Icons and font:</b> <code>egui-phosphor</code> (check it matches egui 0.38) and Inter through <code>FontDefinitions</code>.</li>
+</ul></div>
+</div>
+
+<div id="tip"></div>
+
+<!-- icons -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10.5v5M9.5 13h5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.8v.2"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 16.8v.2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+  <symbol id="i-eq" viewBox="0 0 24 24"><path d="M7 10h10M7 14h10"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 15.5l-5-5-9 8.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 16.5h4"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></symbol>
+</svg>
+
+<script>
+"use strict";
+/* ================================================================ mask engine (port of app/src/mask.rs) */
+const FORB = ['\\','/',':','*','?','"','<','>','|'];
+const TIME_PARTS = {DATUM:'date',DATE:'date',RDATUM:'rdate',RDATE:'rdate',ZEIT:'time',TIME:'time',TAG:'day',DAY:'day',MONAT:'month',MONTH:'month',JAHR:'year',YEAR:'year',STUNDE:'hour',HOUR:'hour',H:'hour',MINUTE:'minute',M:'minute',SEKUNDE:'second',SECOND:'second',S:'second'};
+function parseRange(rest){
+  if(!rest) return null;
+  const num = s => { if(!s || !/^\d+$/.test(s)) throw 'A number was expected'; const n=+s; if(n>9999) throw 'The number is too big'; return n; };
+  let a,b; const i=rest.indexOf('-');
+  if(i>=0){ a=num(rest.slice(0,i)); const r=rest.slice(i+1); b = r ? num(r) : null; } else { a=num(rest); b=a; }
+  if(a===0) throw 'Zero is not allowed as the start of a range';
+  if(b!==null && b<a) throw 'The end of the range is smaller than its start';
+  return [a,b];
+}
+function parseMask(src){
+  const parts=[]; let text=''; let hasExt=false; const ch=[...src]; let i=0;
+  while(i<ch.length){
+    const c=ch[i++];
+    if(c===']') throw '“]” without a matching “[”';
+    if(c!=='['){ if(FORB.includes(c)) throw 'The characters \\ / : * ? " < > | are not allowed in file names'; text+=c; continue; }
+    let tok=''; let closed=false;
+    while(i<ch.length){ const d=ch[i++]; if(d===']'){closed=true;break;} tok+=d; }
+    if(!closed) throw 'The closing bracket “]” is missing';
+    if(text){ parts.push({t:'text',v:text}); text=''; }
+    const up=tok.trim().toUpperCase(); let p;
+    if(up.startsWith('NAME')) p={t:'name',r:parseRange(up.slice(4))};
+    else if(up.startsWith('DIR')) p={t:'dir',r:parseRange(up.slice(3))};
+    else if(up==='TYP'||up==='EXT'||up==='TYPE'){ const l=parts[parts.length-1]; if(l&&l.t==='text'&&l.v.endsWith('.')) hasExt=true; p={t:'ext'}; }
+    else if(up==='ZAHL'||up==='NUM'||up==='C') p={t:'num'};
+    else if(up==='BREITE'||up==='WIDTH') p={t:'w'};
+    else if(up==='HÖHE'||up==='HOEHE'||up==='HEIGHT') p={t:'h'};
+    else if(up.startsWith('ZUFALLSKETTE')||up.startsWith('RANDOM')){
+      const rest=up.replace(/^(ZUFALLSKETTE|RANDOM)/,'').replace(/^[: ]+/,'');
+      if(!rest) p={t:'rnd',n:8}; else if(/^\d+$/.test(rest)){ const n=+rest; if(n===0) throw 'Zero is not allowed as a length'; if(n>200) throw 'The number is too big'; p={t:'rnd',n}; } else throw 'A number was expected';
+    }
+    else if(up.startsWith('ERSTELL')||up.startsWith('CREATED-')){ const tp=TIME_PARTS[up.replace(/^(ERSTELL|CREATED-)/,'')]; if(!tp) throw `Unknown placeholder [${tok}]`; p={t:'time',src:'created',tp}; }
+    else if(up.startsWith('AUFNAHME')||up.startsWith('TAKEN-')){ const tp=TIME_PARTS[up.replace(/^(AUFNAHME|TAKEN-)/,'')]; if(!tp) throw `Unknown placeholder [${tok}]`; p={t:'time',src:'taken',tp}; }
+    else if(TIME_PARTS[up]) p={t:'time',src:'modified',tp:TIME_PARTS[up]};
+    else throw `Unknown placeholder [${tok}]`;
+    parts.push(p);
+  }
+  if(text) parts.push({t:'text',v:text});
+  return {parts,hasExt};
+}
+const p2=n=>String(n).padStart(2,'0');
+function fmtTime(d,tp){
+  switch(tp){
+    case 'date': return `${p2(d.getDate())}.${p2(d.getMonth()+1)}.${d.getFullYear()}`;
+    case 'rdate': return `${d.getFullYear()}.${p2(d.getMonth()+1)}.${p2(d.getDate())}`;
+    case 'time': return `${p2(d.getHours())}.${p2(d.getMinutes())}.${p2(d.getSeconds())}`;
+    case 'day': return p2(d.getDate()); case 'month': return p2(d.getMonth()+1); case 'year': return String(d.getFullYear());
+    case 'hour': return p2(d.getHours()); case 'minute': return p2(d.getMinutes()); case 'second': return p2(d.getSeconds());
+  }
+}
+const sliceR=(s,r)=>{ if(!r) return s; const c=[...s]; const st=Math.min(r[0]-1,c.length); const en=Math.max(Math.min(r[1]===null?c.length:r[1],c.length),st); return c.slice(st,en).join(''); };
+const SRC_LABEL={taken:'photo date',created:'creation date',modified:'change date'};
+function applyMask(m,f,counter,rng){
+  let out=''; const missing=new Set();
+  for(const p of m.parts){
+    switch(p.t){
+      case 'text': out+=p.v; break;
+      case 'name': out+=sliceR(f.stem,p.r); break;
+      case 'dir': out+=sliceR(f.dir,p.r); break;
+      case 'ext': out+=f.ext; break;
+      case 'num': out+=counter; break;
+      case 'w': if(f.w) out+=f.w; else missing.add('picture size'); break;
+      case 'h': if(f.h) out+=f.h; else missing.add('picture size'); break;
+      case 'rnd': out+=rng.str(p.n); break;
+      case 'time': { const d=f[p.src]; if(d) out+=fmtTime(d,p.tp); else missing.add(SRC_LABEL[p.src]); break; }
+    }
+  }
+  return {name:out,missing:[...missing]};
+}
+function counterText(v){
+  const neg=v<0; const digits=String(Math.abs(v)); const width=Math.max(1,S.digits);
+  const pad=Math.max(0,width-(digits.length+(neg?1:0)));
+  return (neg?'-':'')+S.lead.repeat(pad)+digits;
+}
+function applyCase(s,mode){
+  switch(mode){
+    case 'upper': return s.toUpperCase();
+    case 'lower': return s.toLowerCase();
+    case 'title': { let o='',st=true; for(const c of s){ if(/[\p{L}\p{N}]/u.test(c)){ o+= st?c.toUpperCase():c.toLowerCase(); st=false; } else { o+=c; st=true; } } return o; }
+    case 'alt1': case 'alt2': { let up=mode==='alt1',o=''; for(const c of s){ if(/\p{L}/u.test(c)){ o+= up?c.toUpperCase():c.toLowerCase(); up=!up; } else o+=c; } return o; }
+    default: return s;
+  }
+}
+class Rng{ constructor(seed){this.a=seed>>>0||1;} next(){ let t=this.a+=0x6D2B79F5; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0); }
+  str(n){ let pool=''; if(S.rU) pool+='ABCDEFGHIJKLMNOPQRSTUVWXYZ'; if(S.rL) pool+='abcdefghijklmnopqrstuvwxyz'; if(S.rD) pool+='0123456789';
+    if(S.rX) pool+=[...S.rXc].filter(c=>!FORB.includes(c)).join(''); if(!pool) pool='0123456789'; const a=[...pool]; let o=''; for(let i=0;i<n;i++) o+=a[this.next()%a.length]; return o; } }
+
+/* ================================================================ demo data */
+const DIR='Italy 2026';
+const IMPORT=new Date('2026-08-22T20:14:00');
+const SAMPLE=[
+  ['IMG_4021.JPG','2026-08-14T09:12:33',3567616,4032,3024],
+  ['IMG_4022.JPG','2026-08-14T09:15:02',3250176,4032,3024],
+  ['IMG_4025.JPG','2026-08-14T18:44:10',3040870,4032,3024],
+  ['IMG_4031.JPG','2026-08-15T11:02:47',3774873,4032,3024],
+  ['IMG_4032.JPG','2026-08-15T11:03:05',3460300,4032,3024],
+  ['DSC00871.JPG','2026-08-16T07:58:21',6501171,6000,4000],
+  ['DSC00872.JPG','2026-08-16T08:01:40',6291456,6000,4000],
+  ['PXL_20260817_101533.jpg','2026-08-17T10:15:33',2516582,4080,3072],
+  ['IMG_4040.HEIC','2026-08-17T19:20:12',1887436,4032,3024],
+  ['IMG_4041.HEIC','2026-08-18T13:44:56',1992294,4032,3024],
+  ['MOV_0012.MP4',null,155189248,null,null,'2026-08-18T17:05:40'],
+  ['IMG_4044.JPG','2026-08-19T09:01:13',3355443,4032,3024,null,false],
+  ['DSC00901.JPG','2026-08-19T16:30:02',6081740,6000,4000],
+  ['route notes.txt',null,4301,null,null,'2026-08-20T21:10:05'],
+];
+let uid=0;
+function splitName(n){ const i=n.lastIndexOf('.'); return i>0?[n.slice(0,i),n.slice(i+1)]:[n,'']; }
+function makeFiles(){
+  return SAMPLE.map(([n,t,size,w,h,m,checked])=>{
+    const [stem,ext]=splitName(n); const taken=t?new Date(t):null;
+    const modified=taken?new Date(taken.getTime()+4000):new Date(m);
+    return {id:++uid,stem,ext,dir:DIR,size,w,h,taken,modified,created:IMPORT,checked:checked!==false};
+  });
+}
+const PRESETS={
+  default:{name:'Default',mask:'[NAME].[EXT]',caseMode:'keep'},
+  vacation:{name:'Vacation photos',mask:'[RDATE]_Italy_[NUM].[EXT]',caseMode:'keep'},
+  scans:{name:'Scans, numbered',mask:'Scan [NUM] - [NAME].[EXT]',caseMode:'keep'},
+  random:{name:'Anonymous upload',mask:'img_[RANDOM8].[EXT]',caseMode:'lower'},
+};
+
+/* ================================================================ state */
+const S={mask:'',start:1,step:1,digits:3,lead:'0',caseMode:'keep',repOn:false,
+  rules:[{search:'',replace:'',inNew:false}],rU:true,rL:true,rD:true,rX:false,rXc:'-_'};
+let files=[]; let rows=[]; let maskErr=null; let maskObj=null; let seed=12345;
+const ui={filter:'all',dateCol:'taken',cat:'file',src:'',sort:null,open:new Set(['pattern']),preset:'vacation'};
+let caret=null; const history=[]; let lastBatch=null;
+const snippets=['Italy','_edit','Family'];
+
+/* ================================================================ compute */
+function compute(){
+  try{ maskObj=parseMask(S.mask); maskErr=null; }catch(e){ maskObj=null; maskErr=String(e); }
+  const rng=new Rng(seed); let n=S.start;
+  const act=S.repOn?S.rules.filter(r=>r.search):[];
+  rows=files.map(f=>{
+    const old=f.stem+(f.ext?'.'+f.ext:'');
+    if(!f.checked) return {f,old,neu:old,st:'off'};
+    if(maskErr) return {f,old,neu:'‹ pattern error ›',st:'err',msg:'The pattern has an error'};
+    let stem=f.stem; for(const r of act.filter(r=>!r.inNew)) stem=stem.split(r.search).join(r.replace);
+    const res=applyMask(maskObj,{...f,stem},counterText(n),rng); let name=res.name;
+    for(const r of act.filter(r=>r.inNew)) name=name.split(r.search).join(r.replace);
+    name=applyCase(name,S.caseMode); n+=S.step;
+    const row={f,old,neu:name,st:name===old?'same':'ok'};
+    if(res.missing.length){ row.st='warn'; row.msg=`This file has no ${res.missing.join(' or ')}; that part is left empty`; }
+    return row;
+  });
+  // the checks from validate(), but per row and live
+  const on=rows.filter(r=>r.st!=='off'&&!maskErr);
+  const count=new Map(); on.forEach(r=>{ const k=r.neu.toLowerCase(); count.set(k,(count.get(k)||0)+1); });
+  const others=new Set(rows.filter(r=>r.st==='off').map(r=>r.old.toLowerCase()));
+  for(const r of on){
+    const k=r.neu.toLowerCase();
+    if(!r.neu.trim()||!r.neu.replace(/\./g,'').trim()){ r.st='err'; r.msg='The new name is empty'; }
+    else if(FORB.some(c=>r.neu.includes(c))){ r.st='err'; r.msg='Contains a character that is not allowed in file names'; }
+    else if(count.get(k)>1){ r.st='err'; r.msg=`${count.get(k)} files would get this name. Add [NUM] or a time to the pattern`; }
+    else if(others.has(k)){ r.st='err'; r.msg='Another file already has this name'; }
+  }
+}
+
+/* ================================================================ rendering */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtSize=n=>n<1024?`${n} B`:n<1048576?`${(n/1024).toFixed(1)} KB`:n<1073741824?`${(n/1048576).toFixed(1)} MB`:`${(n/1073741824).toFixed(2)} GB`;
+const fmtDT=d=>d?`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`:'';
+const fileIcon=ext=>/^(jpe?g|png|heic|heif|gif|webp|tiff?|bmp|dng|cr2|nef|arw)$/i.test(ext)?'i-image':/^(mp4|mov|avi|mkv)$/i.test(ext)?'i-film':'i-file';
+const ICON={ok:'i-check',warn:'i-alert',err:'i-x',same:'i-eq'};
+const ST_TIP={ok:'Will be renamed',same:'Name stays the same'};
+
+function renderTable(){
+  const empty=files.length===0;
+  $('emptyState').hidden=!empty; $('tablewrap').hidden=empty;
+  $('listbar').style.visibility=empty?'hidden':'visible';
+  const issues=rows.filter(r=>r.st==='err'||r.st==='warn').length;
+  const changing=rows.filter(r=>r.st==='ok'||r.st==='warn').length;
+  $('nAll').textContent=rows.length; $('nChg').textContent=changing; $('nIss').textContent=issues;
+  $('countLbl').textContent=`${files.length} files · ${files.filter(f=>f.checked).length} checked`;
+  const shown=rows.filter(r=>ui.filter==='all'||(ui.filter==='changing'&&(r.st==='ok'||r.st==='warn'))||(ui.filter==='issues'&&(r.st==='err'||r.st==='warn')));
+  $('tbody').innerHTML=shown.map(r=>{
+    const d=r.f[ui.dateCol];
+    const stCell=r.st==='off'?'':`<span class="sdot ${r.st}" data-tip="${esc(r.msg||ST_TIP[r.st])}"><svg class="ico"><use href="#${ICON[r.st]}"/></svg></span>`;
+    const badge=r.st==='off'?'<span class="badge">skipped</span>':r.st==='same'?'<span class="badge">unchanged</span>':r.st==='err'?'<span class="badge err">conflict</span>':r.st==='warn'?'<span class="badge warn">missing data</span>':'';
+    return `<tr class="row ${r.st}" data-id="${r.f.id}">
+      <td class="cbx"><input type="checkbox" class="ck rowck" ${r.f.checked?'checked':''}></td>
+      <td class="st">${stCell}</td>
+      <td class="old" title="${esc(r.old)}"><span class="fi"><svg class="ico sm"><use href="#${fileIcon(r.f.ext)}"/></svg></span>${esc(r.old)}</td>
+      <td class="arr"><svg class="ico sm"><use href="#i-arrow"/></svg></td>
+      <td class="new" title="${esc(r.neu)}">${esc(r.st==='off'?r.old:r.neu)}${badge}</td>
+      <td class="size">${fmtSize(r.f.size)}</td>
+      <td class="date">${d?fmtDT(d):'<span class="muted">—</span>'}</td></tr>`;
+  }).join('') || `<tr><td colspan="7" style="text-align:center;height:120px;color:var(--text-3)">Nothing to show for this filter.</td></tr>`;
+  const ck=$('ckAll'); const nc=files.filter(f=>f.checked).length;
+  ck.checked=nc===files.length&&nc>0; ck.indeterminate=nc>0&&nc<files.length;
+  ['old','new','size'].forEach(k=>{ $('ar-'+k).textContent=ui.sort&&ui.sort[0]===k?(ui.sort[1]?' ▲':' ▼'):''; });
+}
+
+function hlMask(s){
+  // highlight [..] tokens; a token the parser rejects is drawn red
+  let out='',i=0;
+  while(i<s.length){
+    const o=s.indexOf('[',i);
+    if(o<0){ out+=esc(s.slice(i)); break; }
+    out+=esc(s.slice(i,o));
+    const c=s.indexOf(']',o);
+    const tok=c<0?s.slice(o):s.slice(o,c+1);
+    let bad=c<0; if(!bad){ try{ parseMask(tok); }catch(e){ bad=true; } }
+    out+=`<span class="tk${bad?' badtk':''}">${esc(tok)}</span>`;
+    i=c<0?s.length:c+1;
+  }
+  return out||' ';
+}
+function syncHL(){ $('maskhl').innerHTML=hlMask(S.mask); $('maskhl').style.transform=`translateX(${-$('maskIn').scrollLeft}px)`; }
+
+const CATS={
+  file:[['Name','[NAME]'],['Extension','[EXT]'],['Folder','[DIR]'],['First 4 letters','[NAME1-4]']],
+  number:[['Counter','[NUM]'],['Width','[WIDTH]'],['Height','[HEIGHT]'],['Random text','[RANDOM8]']],
+  date:[['Date','DATE'],['Date (Y.M.D)','RDATE'],['Time','TIME'],['Year','YEAR'],['Month','MONTH'],['Day','DAY'],['Hour','HOUR'],['Minute','MINUTE']],
+};
+function chipValue(tok){
+  const f=files.find(f=>f.checked); if(!f) return '';
+  try{ const m=parseMask(tok); const r=applyMask(m,f,counterText(S.start),new Rng(seed)); return r.missing.length?'—':r.name; }catch(e){ return ''; }
+}
+function renderChips(){
+  $('dateSrcWrap').hidden=ui.cat!=='date';
+  let html='';
+  if(ui.cat==='snip'){
+    html=snippets.map(s=>`<button class="chip" data-ins="${esc(s)}" data-tip="Inserts “${esc(s)}”. Right-click to edit">${esc(s)}</button>`).join('')+
+      `<button class="chip add" data-tip="Save a piece of text you use often">＋ New snippet</button>`;
+  }else{
+    const list=ui.cat==='date'?CATS.date.map(([l,t])=>[l,`[${ui.src}${t}]`]):CATS[ui.cat];
+    html=list.map(([l,t])=>{ const v=chipValue(t); return `<button class="chip" data-ins="${esc(t)}" data-tip="Inserts <code>${esc(t)}</code>">${esc(l)}${v?`<span class="v">${esc(v)}</span>`:''}</button>`; }).join('');
+  }
+  $('chips').innerHTML=html;
+}
+
+const CASES=[['keep','Keep as is'],['upper','UPPER CASE'],['lower','lower case'],['title','Title Case'],['alt1','AlTeRnAtE 1'],['alt2','aLtErNaTe 2']];
+function renderSide(){
+  syncHL();
+  const v=$('valid'); const mw=$('maskwrap');
+  mw.classList.toggle('bad',!!maskErr);
+  if(maskErr){ v.className='valid err'; v.innerHTML=`<svg class="ico"><use href="#i-x"/></svg><span>${esc(maskErr)}</span>`; }
+  else if(!maskObj.hasExt){ v.className='valid warn'; v.innerHTML=`<svg class="ico"><use href="#i-alert"/></svg><span>No <span class="mono">.[EXT]</span> at the end, so files lose their extension.</span><button class="btn sm fix" id="fixExt">Add .[EXT]</button>`; }
+  else { v.className='valid ok'; v.innerHTML=`<svg class="ico"><use href="#i-check"/></svg><span>Pattern is valid and keeps the file extension.</span>`; }
+  const first=rows.find(r=>r.st!=='off');
+  $('example').style.display=first?'flex':'none';
+  if(first) $('example').innerHTML=`<span class="mono" style="white-space:nowrap">${esc(first.old)}</span><svg class="ico sm" style="color:var(--text-3)"><use href="#i-arrow"/></svg><b class="mono">${esc(first.neu)}</b>`;
+  $('sum-pattern').textContent=S.mask;
+  // counter
+  const usesNum=!!maskObj&&maskObj.parts.some(p=>p.t==='num');
+  const seq=[0,1,2].map(i=>counterText(S.start+i*S.step).replace(/ /g,'␣')).join(', ')+' …';
+  $('sum-counter').textContent=usesNum?seq:'not in pattern';
+  $('sec-counter').classList.toggle('on',usesNum); $('sec-counter').classList.toggle('dim',!usesNum);
+  $('counterHint').innerHTML=usesNum?`Gives <span class="mono">${esc(seq)}</span> in list order. Sort or move files to change the order.`:`The pattern has no <span class="mono">[NUM]</span>, so these settings have no effect. <a href="#" id="addNum" style="color:var(--accent-text)">Add a counter</a>`;
+  // random
+  const usesRnd=!!maskObj&&maskObj.parts.some(p=>p.t==='rnd');
+  $('sec-random').hidden=!usesRnd;
+  $('sum-random').textContent=[S.rU&&'A–Z',S.rL&&'a–z',S.rD&&'0–9',S.rX&&S.rXc].filter(Boolean).join(' · ');
+  // replace
+  const nr=S.rules.filter(r=>r.search).length;
+  $('sum-replace').textContent=S.repOn?(nr?`${nr} rule${nr>1?'s':''}`:'no rules yet'):'Off';
+  $('sec-replace').classList.toggle('on',S.repOn&&nr>0); $('repOn').checked=S.repOn;
+  // case
+  $('sum-case').textContent=CASES.find(c=>c[0]===S.caseMode)[1];
+  $('sec-case').classList.toggle('on',S.caseMode!=='keep');
+  // preview each case option on the first file's name as it would be without case change
+  const sampleBase=(()=>{ if(!first||maskErr) return 'Holiday photo.jpg'; const saved=S.caseMode; S.caseMode='keep'; compute(); const b=rows.find(x=>x.st!=='off'); S.caseMode=saved; compute(); return b?b.neu:'Holiday photo.jpg'; })();
+  $('tiles').innerHTML=CASES.map(([k,l])=>`<button class="tile ${S.caseMode===k?'on':''}" data-case="${k}"><span class="a">${l}</span><span class="b">${esc(applyCase(sampleBase,k))}</span></button>`).join('');
+  // sections open state
+  document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('open',ui.open.has(s.id.slice(4))));
+  renderChips();
+  renderFooter();
+}
+
+function renderFooter(){
+  const c={ok:0,same:0,warn:0,err:0}; rows.forEach(r=>{ if(r.st in c) c[r.st]++; });
+  const will=c.ok+c.warn; const btn=$('renameBtn'); const pills=[];
+  if(files.length===0){ $('sumline').innerHTML='<span class="pill">No files yet</span>'; btn.disabled=true; $('renameLbl').textContent='Add files to start'; return; }
+  pills.push(`<span class="pill ok"><svg class="ico"><use href="#i-check"/></svg>${will} will change</span>`);
+  if(c.same) pills.push(`<span class="pill">${c.same} unchanged</span>`);
+  if(c.warn) pills.push(`<span class="pill warn" data-goto="issues"><svg class="ico"><use href="#i-alert"/></svg>${c.warn} missing data</span>`);
+  if(c.err) pills.push(`<span class="pill err" data-goto="issues"><svg class="ico"><use href="#i-x"/></svg>${c.err} conflict${c.err>1?'s':''}</span>`);
+  $('sumline').innerHTML=pills.join('');
+  if(maskErr){ btn.disabled=true; $('renameLbl').textContent='Fix the pattern first'; }
+  else if(c.err){ btn.disabled=true; $('renameLbl').textContent=`Fix ${c.err} conflict${c.err>1?'s':''} first`; }
+  else if(!will){ btn.disabled=true; $('renameLbl').textContent='Nothing to rename'; }
+  else { btn.disabled=false; $('renameLbl').textContent=`Rename ${will} file${will>1?'s':''}`; }
+}
+
+function renderRules(){
+  $('rules').innerHTML=S.rules.map((r,i)=>`${i?'<div class="rules-sep"></div>':''}
+    <div class="rule" data-i="${i}">
+      <input class="field mono" placeholder="Find" value="${esc(r.search)}" data-k="search">
+      <svg class="ico sm"><use href="#i-arrow"/></svg>
+      <input class="field mono" placeholder="Replace with" value="${esc(r.replace)}" data-k="replace">
+      <button class="btn ghost sm icon" data-del="${i}" data-tip="Remove rule"><svg class="ico sm"><use href="#i-x"/></svg></button>
+      <span class="seg scope"><button data-scope="0" class="${r.inNew?'':'on'}">Before pattern (original name)</button><button data-scope="1" class="${r.inNew?'on':''}">After pattern</button></span>
+    </div>`).join('');
+  $('addRule').disabled=S.rules.length>=3;
+}
+
+function renderAll(){ compute(); renderTable(); renderSide(); }
+
+/* ================================================================ actions */
+function setMask(m){ S.mask=m; $('maskIn').value=m; }
+function loadState(st){
+  uid=0; seed=12345; ui.filter='all'; ui.sort=null; setFilterBtns();
+  S.start=1;S.step=1;S.digits=3;S.lead='0';S.caseMode='keep';S.repOn=false;S.rules=[{search:'',replace:'',inNew:false}];
+  syncCounterInputs(); renderRules();
+  if(st==='empty'){ files=[]; setMask(PRESETS.vacation.mask); ui.cat='file'; }
+  else if(st==='issues'){ files=makeFiles(); setMask('Italy_[TAKEN-RDATE]_[TAKEN-HOUR]h.[EXT]'); ui.dateCol='taken'; ui.cat='date'; ui.src='TAKEN-'; }
+  else { files=makeFiles(); setMask(PRESETS.vacation.mask); ui.cat='file'; ui.src=''; }
+  ui.preset=st==='issues'?null:'vacation'; $('presetName').textContent=ui.preset?PRESETS[ui.preset].name:'Unsaved changes';
+  $('dateSel').value=ui.dateCol; setSegOn('catSeg','cat',ui.cat); setSegOn('srcSeg','src',ui.src);
+  renderAll(); $('sideBody').scrollTop=0; $('tablewrap').scrollTop=0;
+}
+function setSegOn(segId,attr,val){ document.querySelectorAll(`#${segId} button`).forEach(b=>b.classList.toggle('on',b.dataset[attr]===val)); }
+function setFilterBtns(){ setSegOn('filterSeg','f',ui.filter); }
+function syncCounterInputs(){ $('cStart').value=S.start; $('cStep').value=S.step; $('cDigits').value=S.digits; $('cLead').value=S.lead; }
+function markDirty(){ if(ui.preset){ ui.preset=null; $('presetName').textContent='Unsaved changes'; } }
+function insertToken(t){
+  const v=S.mask; const at=caret===null?v.length:Math.min(caret,v.length);
+  setMask(v.slice(0,at)+t+v.slice(at)); caret=at+t.length;
+  const inp=$('maskIn'); inp.focus(); inp.setSelectionRange(caret,caret); markDirty(); renderAll();
+}
+function setTheme(t){ $('win').dataset.theme=t; setSegOn('themeSeg','theme',t); setSegOn('themeSeg2','theme',t); }
+
+/* rename simulation with undo */
+function doRename(){
+  compute(); const todo=rows.filter(r=>r.st==='ok'||r.st==='warn'); if(!todo.length) return;
+  const btn=$('renameBtn'); btn.disabled=true; let k=0;
+  const tick=setInterval(()=>{
+    k++; $('prog').style.width=`${k/todo.length*100}%`; $('renameLbl').textContent=`Renaming… ${k} / ${todo.length}`;
+    if(k>=todo.length){
+      clearInterval(tick);
+      lastBatch=todo.map(r=>({id:r.f.id,stem:r.f.stem,ext:r.f.ext}));
+      todo.forEach(r=>{ const [s,e]=splitName(r.neu); r.f.stem=s; r.f.ext=e; }); seed=(seed*7919+17)>>>0; // like do_rename(): new random texts after renaming
+      const now=new Date(); history.unshift({t:`Today ${p2(now.getHours())}:${p2(now.getMinutes())}`,n:todo.length,batch:lastBatch});
+      setTimeout(()=>{ $('prog').style.width='0'; renderAll(); showToast(`${todo.length} files renamed`); renderHistory(); },250);
+    }
+  },60);
+}
+function undo(){
+  if(!lastBatch) return;
+  lastBatch.forEach(b=>{ const f=files.find(f=>f.id===b.id); if(f){ f.stem=b.stem; f.ext=b.ext; } });
+  history.shift(); lastBatch=null; renderHistory(); hideToast(); renderAll(); setTimeout(()=>showToast('Undone. The original names are back',true),220);
+}
+let toastT;
+function showToast(msg,noUndo){ $('toastMsg').textContent=msg; $('toastUndo').style.display=noUndo?'none':''; $('toast').classList.add('show'); clearTimeout(toastT); toastT=setTimeout(hideToast,7000); }
+function hideToast(){ $('toast').classList.remove('show'); }
+function renderHistory(){
+  $('histList').innerHTML=history.length?history.map((h,i)=>`<div class="prow"><span>${h.t}<div class="d">${h.n} files renamed</div></span>${i===0&&lastBatch?'<button class="btn sm" id="histUndo"><svg class="ico sm"><use href="#i-history"/></svg>Undo</button>':''}</div>`).join('')
+    :'<div class="prow"><span class="d">Nothing renamed in this session yet.</span></div>';
+}
+
+/* ================================================================ events */
+document.querySelectorAll('#stateSeg button').forEach(b=>b.onclick=()=>{ setSegOn('stateSeg','state',b.dataset.state); hideToast(); loadState(b.dataset.state); });
+document.querySelectorAll('#themeSeg button,#themeSeg2 button').forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
+const mi=$('maskIn');
+mi.addEventListener('input',()=>{ S.mask=mi.value; caret=mi.selectionStart; markDirty(); renderAll(); });
+['keyup','click','select','focus'].forEach(e=>mi.addEventListener(e,()=>{ caret=mi.selectionStart; syncHL(); }));
+mi.addEventListener('scroll',syncHL);
+$('chips').addEventListener('mousedown',e=>{ if(e.target.closest('.chip')) e.preventDefault(); });
+$('chips').addEventListener('click',e=>{ const c=e.target.closest('.chip'); if(c&&c.dataset.ins!==undefined) insertToken(c.dataset.ins); });
+$('catSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; ui.cat=b.dataset.cat; setSegOn('catSeg','cat',ui.cat); renderChips(); });
+$('srcSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; ui.src=b.dataset.src; setSegOn('srcSeg','src',ui.src); renderChips(); });
+$('valid').addEventListener('click',e=>{ if(e.target.id==='fixExt'){ setMask(S.mask.replace(/\.$/,'')+'.[EXT]'); markDirty(); renderAll(); } });
+$('counterHint').addEventListener('click',e=>{ if(e.target.id==='addNum'){ e.preventDefault(); const m=S.mask; const i=m.lastIndexOf('.[');
+  setMask(i>0?m.slice(0,i)+'_[NUM]'+m.slice(i):m+'_[NUM]'); markDirty(); renderAll(); } });
+document.querySelectorAll('.sec-h').forEach(h=>h.addEventListener('click',e=>{ if(e.target.closest('.sw')) return; const k=h.dataset.sec; ui.open.has(k)?ui.open.delete(k):ui.open.add(k); renderSide(); }));
+$('repOn').addEventListener('change',e=>{ S.repOn=e.target.checked; if(S.repOn) ui.open.add('replace'); markDirty(); renderAll(); });
+[['cStart','start'],['cStep','step'],['cDigits','digits']].forEach(([id,k])=>$(id).addEventListener('input',e=>{ const v=parseInt(e.target.value,10); if(!isNaN(v)){ S[k]=k==='digits'?Math.min(12,Math.max(1,v)):v; markDirty(); renderAll(); } }));
+$('cLead').addEventListener('change',e=>{ S.lead=e.target.value; markDirty(); renderAll(); });
+$('rules').addEventListener('input',e=>{ const r=e.target.closest('.rule'); if(!r||!e.target.dataset.k) return; S.rules[+r.dataset.i][e.target.dataset.k]=e.target.value; if(!S.repOn&&e.target.value){ S.repOn=true; } markDirty(); compute(); renderTable(); renderSide(); });
+$('rules').addEventListener('click',e=>{ const d=e.target.closest('[data-del]'); const sc=e.target.closest('[data-scope]');
+  if(d){ S.rules.splice(+d.dataset.del,1); if(!S.rules.length) S.rules.push({search:'',replace:'',inNew:false}); renderRules(); markDirty(); renderAll(); }
+  if(sc){ const r=sc.closest('.rule'); S.rules[+r.dataset.i].inNew=sc.dataset.scope==='1'; renderRules(); markDirty(); renderAll(); } });
+$('addRule').onclick=()=>{ if(S.rules.length<3){ S.rules.push({search:'',replace:'',inNew:false}); renderRules(); renderSide(); } };
+$('tiles').addEventListener('click',e=>{ const t=e.target.closest('.tile'); if(t){ S.caseMode=t.dataset.case; markDirty(); renderAll(); } });
+['rU','rL','rD','rX'].forEach(id=>$(id).addEventListener('change',e=>{ S[id]=e.target.checked; $('rXc').disabled=!S.rX; renderAll(); }));
+$('rXc').addEventListener('input',e=>{ S.rXc=e.target.value; renderAll(); });
+$('rShuffle').onclick=()=>{ seed=(seed*7919+17)>>>0; renderAll(); };
+// list
+$('tbody').addEventListener('change',e=>{ if(e.target.classList.contains('rowck')){ const id=+e.target.closest('tr').dataset.id; const f=files.find(f=>f.id===id); f.checked=e.target.checked; renderAll(); } });
+$('tbody').addEventListener('click',e=>{ const tr=e.target.closest('tr.row'); if(!tr||e.target.closest('input')) return; const f=files.find(f=>f.id===+tr.dataset.id); f.checked=!f.checked; renderAll(); });
+$('ckAll').addEventListener('change',e=>{ const all=files.every(f=>f.checked); files.forEach(f=>f.checked=!all); renderAll(); });
+$('ckAll').addEventListener('contextmenu',e=>{ e.preventDefault(); files.forEach(f=>f.checked=!f.checked); renderAll(); });
+document.querySelectorAll('th.sortable').forEach(th=>th.onclick=()=>{
+  const k=th.dataset.sort; ui.sort=ui.sort&&ui.sort[0]===k?[k,!ui.sort[1]]:[k,true]; compute();
+  const nm=new Map(rows.map(r=>[r.f.id,r])); const key=f=>k==='old'?(f.stem+'.'+f.ext).toLowerCase():k==='new'?nm.get(f.id).neu.toLowerCase():f.size;
+  files.sort((a,b)=>{ const x=key(a),y=key(b); const o=x<y?-1:x>y?1:0; return ui.sort[1]?o:-o; }); renderAll(); });
+$('dateSel').addEventListener('change',e=>{ ui.dateCol=e.target.value; renderTable(); });
+$('filterSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; ui.filter=b.dataset.f; setFilterBtns(); renderTable(); });
+$('sumline').addEventListener('click',e=>{ if(e.target.closest('[data-goto]')){ ui.filter='issues'; setFilterBtns(); renderTable(); } });
+function moveChecked(up){ const n=files.length;
+  if(up){ for(let i=1;i<n;i++) if(files[i].checked&&!files[i-1].checked) [files[i],files[i-1]]=[files[i-1],files[i]]; }
+  else { for(let i=n-2;i>=0;i--) if(files[i].checked&&!files[i+1].checked) [files[i],files[i+1]]=[files[i+1],files[i]]; }
+  ui.sort=null; renderAll(); }
+$('bUp').onclick=()=>moveChecked(true); $('bDown').onclick=()=>moveChecked(false);
+$('bCopy').onclick=()=>showToast('Copied the list of old and new names',true);
+$('bClear').onclick=()=>{ files=[]; renderAll(); showToast('List cleared (files on disk are untouched)',true); };
+[$('hAddFiles'),$('eAddFiles'),$('hAddFolder'),$('eAddFolder')].forEach(b=>b.onclick=()=>{ if(!files.length){ files=makeFiles(); renderAll(); showToast('14 files added from “Italy 2026”',true); } });
+$('renameBtn').onclick=doRename;
+$('toastUndo').onclick=undo; $('toastClose').onclick=hideToast;
+// presets
+$('popPresets').addEventListener('click',e=>{ const b=e.target.closest('[data-preset]'); if(!b) return; const p=PRESETS[b.dataset.preset];
+  setMask(p.mask); S.caseMode=p.caseMode; ui.preset=b.dataset.preset; $('presetName').textContent=p.name;
+  document.querySelectorAll('#popPresets [data-preset]').forEach(x=>x.classList.toggle('cur',x===b)); closePops(); renderAll(); });
+document.querySelectorAll('#fontSeg button').forEach(b=>b.onclick=()=>{ $('win').style.setProperty('--list-font',(b.dataset.size-1)+'px'); setSegOn('fontSeg','size',b.dataset.size); });
+
+/* popovers */
+function closePops(){ document.querySelectorAll('.pop.show').forEach(p=>p.classList.remove('show')); }
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-pop]');
+  if(e.target.id==='histUndo'){ undo(); closePops(); return; }
+  if(t){ const p=$(t.dataset.pop); const was=p.classList.contains('show'); closePops(); if(was) return;
+    if(t.dataset.pop==='popHistory') renderHistory();
+    const wr=$('win').getBoundingClientRect(), r=t.getBoundingClientRect(); p.classList.add('show');
+    const w=p.offsetWidth, h=p.offsetHeight; let left=r.right-wr.left-w; if(left<8) left=r.left-wr.left;
+    let top=r.bottom-wr.top+6; if(top+h>wr.height-8) top=r.top-wr.top-h-6;
+    p.style.left=left+'px'; p.style.top=top+'px'; e.stopPropagation(); return; }
+  if(!e.target.closest('.pop')) closePops();
+});
+
+/* tooltip */
+const tip=$('tip'); let tipEl=null;
+document.addEventListener('mouseover',e=>{ const el=e.target.closest('[data-tip]'); if(el===tipEl) return; tipEl=el;
+  if(!el){ tip.classList.remove('show'); return; }
+  tip.innerHTML=el.dataset.tip; const r=el.getBoundingClientRect(); tip.classList.add('show');
+  let x=r.left+r.width/2-tip.offsetWidth/2; x=Math.max(8,Math.min(x,innerWidth-tip.offsetWidth-8));
+  let y=r.bottom+8; if(y+tip.offsetHeight>innerHeight-8) y=r.top-tip.offsetHeight-8;
+  tip.style.left=x+'px'; tip.style.top=y+'px'; });
+document.addEventListener('scroll',()=>{ tip.classList.remove('show'); tipEl=null; },true);
+
+renderRules(); loadState('files'); renderHistory();
+</script>
+</body>
+</html>

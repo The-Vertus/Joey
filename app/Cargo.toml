@@ -1,0 +1,23 @@
+[package]
+name = "joey"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = "0.4.46"
+dirs = "7.0.0"
+eframe = "0.38.1"
+egui-phosphor = "0.15.0"
+egui_extras = "0.38.1"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+imagesize = "0.15.0"
+kamadak-exif = "0.6.2"
+rfd = "0.18.0"
+sys-locale = "0.3.2"
+tiny-skia = { version = "0.11.4", default-features = false, features = ["std", "simd"] }
+
+[build-dependencies]
+tiny-skia = { version = "0.11.4", default-features = false, features = ["std", "simd"] }
+
+[profile.release]
+opt-level = 3

@@ -1,0 +1,9 @@
+# Rust build output
+/app/target/
+
+# OS / editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
