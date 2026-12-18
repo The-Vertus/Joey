@@ -20,6 +20,9 @@ env:
 jobs:
   build:
     name: ${{ matrix.name }}
+    # Only on GitHub: Gitea also reads .github/workflows, and there github.server_url
+    # is the Gitea instance's own address, so the jobs are skipped.
+    if: github.server_url == 'https://github.com'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -81,7 +84,7 @@ jobs:
   release:
     name: Publish release
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.server_url == 'https://github.com' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
